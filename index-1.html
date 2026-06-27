@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeanCraft Coffee — Design Showcase</title>
+<meta name="description" content="BeanCraft Coffee — premium specialty coffee e-commerce design showcase (visual/UI only).">
+<link rel="icon" href="data:,">
+<style>
+/* =========================================================================
+   BEANCRAFT COFFEE — SINGLE-FILE VISUAL SHOWCASE
+   Home + Shop + Cart UI + Story + Testimonials + FAQ + Contact.
+   No payment/checkout flow. No admin dashboard. No backend.
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --bg:#120C0A; --brown-1:#2B1B17; --brown-2:#4A2C22; --coffee:#6F4E37;
+  --caramel:#A66A3F; --gold:#C79A5B; --cream:#F4E8D5; --white:#FFFFFF;
+  --bg-soft:#1A120F; --bg-elevated:#211712;
+  --line: rgba(244,232,213,0.10); --line-strong: rgba(244,232,213,0.18);
+  --text-dim: rgba(244,232,213,0.62); --text-faint: rgba(244,232,213,0.40);
+  --shadow-lg: 0 30px 60px -20px rgba(0,0,0,0.65);
+  --shadow-md: 0 16px 32px -14px rgba(0,0,0,0.55);
+  --shadow-gold: 0 8px 24px -6px rgba(199,154,91,0.35);
+  --f-display:'Fraunces', serif; --f-body:'Plus Jakarta Sans', sans-serif; --f-mono:'Space Mono', monospace;
+  --maxw: 1280px; --pad: clamp(20px, 5vw, 64px);
+  --radius-sm:10px; --radius-md:16px; --radius-lg:28px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--bg); color:var(--cream); font-family:var(--f-body); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+button{ font-family:inherit; cursor:pointer; }
+input,select,textarea{ font-family:inherit; }
+h1,h2,h3,h4,p{ margin:0; }
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; } }
+:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(166,106,63,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 100% 20%, rgba(199,154,91,0.10), transparent 60%),
+    var(--bg);
+}
+.container{ max-width:var(--maxw); margin:0 auto; padding:0 var(--pad); }
+.section{ padding:clamp(64px,9vw,128px) 0; position:relative; }
+.section--tight{ padding:clamp(40px,6vw,80px) 0; }
+.eyebrow{ font-family:var(--f-mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); display:inline-flex; align-items:center; gap:10px; }
+.eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(199,154,91,0.18); }
+.section-head{ max-width:640px; margin-bottom:48px; }
+.section-head h2{ font-family:var(--f-display); font-weight:500; font-size:clamp(30px,4vw,46px); line-height:1.12; margin-top:14px; color:var(--white); }
+.section-head p{ color:var(--text-dim); margin-top:14px; font-size:16px; max-width:520px; }
+.section-head--center{ margin:0 auto 56px; text-align:center; }
+.section-head--center p{ margin-left:auto; margin-right:auto; }
+.ring-stain{ width:1em; height:1em; display:inline-block; border:1.6px solid currentColor; border-radius:50%; position:relative; flex-shrink:0; }
+.ring-stain::after{ content:''; position:absolute; inset:28%; border:1.2px solid currentColor; border-radius:50%; opacity:.55; }
+.btn{ font-family:var(--f-body); font-weight:600; font-size:14.5px; padding:15px 30px; border-radius:999px; border:1px solid transparent; display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); white-space:nowrap; }
+.btn:active{ transform:translateY(1px) scale(.99); }
+.btn-gold{ background:linear-gradient(135deg, var(--gold), var(--caramel)); color:#1A120F; box-shadow:var(--shadow-gold); }
+.btn-gold:hover{ transform:translateY(-2px); box-shadow:0 14px 32px -8px rgba(199,154,91,0.5); }
+.btn-outline{ background:transparent; border-color:var(--line-strong); color:var(--cream); }
+.btn-outline:hover{ border-color:var(--gold); color:var(--gold); background:rgba(199,154,91,0.06); }
+.btn-ghost{ background:rgba(244,232,213,0.06); color:var(--cream); border-color:var(--line); }
+.btn-ghost:hover{ background:rgba(244,232,213,0.12); }
+.btn-sm{ padding:10px 20px; font-size:13px; }
+.btn-block{ width:100%; }
+.btn[disabled]{ opacity:.45; cursor:not-allowed; }
+#loader{ position:fixed; inset:0; z-index:9999; background:var(--bg); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px; transition:opacity .7s var(--ease), visibility .7s; }
+#loader.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.loader-mark{ width:64px; height:64px; border-radius:50%; border:1.5px solid var(--line-strong); position:relative; display:flex; align-items:center; justify-content:center; }
+.loader-mark::before{ content:''; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid transparent; border-top-color:var(--gold); border-right-color:var(--gold); animation:spin 1.1s linear infinite; }
+.loader-mark span{ font-family:var(--f-display); font-style:italic; color:var(--gold); font-size:20px; }
+.loader-word{ font-family:var(--f-mono); font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--text-faint); }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.ambient{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.bean{ position:absolute; width:14px; height:20px; background:linear-gradient(135deg, var(--coffee), var(--brown-1)); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; opacity:.35; animation:drift 16s linear infinite; }
+@keyframes drift{ 0%{ transform:translate(0,110%) rotate(0deg); } 100%{ transform:translate(40px,-110%) rotate(380deg); } }
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+.navbar{ position:fixed; top:0; left:0; right:0; z-index:500; padding:22px 0; transition:.4s var(--ease); border-bottom:1px solid transparent; }
+.navbar.is-scrolled{ padding:13px 0; background:rgba(18,12,10,0.86); backdrop-filter:blur(18px) saturate(140%); border-color:var(--line); box-shadow:0 12px 30px -18px rgba(0,0,0,0.6); }
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.logo{ display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-size:22px; color:var(--white); }
+.logo .ring-stain{ color:var(--gold); font-size:18px; }
+.logo em{ color:var(--gold); font-style:italic; font-weight:500; }
+.nav-links{ display:flex; align-items:center; gap:34px; }
+.nav-links a{ font-size:14px; font-weight:500; color:var(--text-dim); position:relative; padding:4px 0; transition:color .3s; cursor:pointer; }
+.nav-links a::after{ content:''; position:absolute; left:0; bottom:-3px; width:0; height:1px; background:var(--gold); transition:width .35s var(--ease); }
+.nav-links a:hover::after{ width:100%; }
+.nav-actions{ display:flex; align-items:center; gap:14px; }
+.nav-icon-btn{ position:relative; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--cream); background:rgba(244,232,213,0.05); border:1px solid var(--line); transition:.3s; }
+.nav-icon-btn:hover{ border-color:var(--gold); color:var(--gold); }
+.badge-count{ position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 4px; background:var(--gold); color:#1A120F; border-radius:999px; font-family:var(--f-mono); font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.nav-burger{ display:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--cream); align-items:center; justify-content:center; }
+.mobile-nav{ position:fixed; inset:0; z-index:600; background:rgba(10,7,5,0.97); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; opacity:0; visibility:hidden; transition:.4s var(--ease); }
+.mobile-nav.is-open{ opacity:1; visibility:visible; }
+.mobile-nav a{ font-family:var(--f-display); font-size:30px; color:var(--cream); cursor:pointer; }
+.mobile-nav-close{ position:absolute; top:24px; right:var(--pad); width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--cream); }
+.hero{ position:relative; min-height:100vh; display:flex; align-items:center; background:linear-gradient(180deg, rgba(18,12,10,0.55) 0%, rgba(18,12,10,0.55) 55%, var(--bg) 96%), linear-gradient(100deg, rgba(18,12,10,0.85) 10%, rgba(18,12,10,0.25) 60%), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat; overflow:hidden; }
+.hero-inner{ position:relative; z-index:2; padding-top:90px; }
+.hero h1{ font-family:var(--f-display); font-weight:500; font-size:clamp(42px, 7vw, 88px); line-height:1.04; max-width:880px; color:var(--white); }
+.hero h1 em{ font-style:italic; color:var(--gold); font-weight:400; }
+.hero p.lead{ margin-top:24px; font-size:clamp(16px,1.6vw,19px); color:var(--text-dim); max-width:480px; }
+.hero-cta{ display:flex; gap:16px; margin-top:40px; flex-wrap:wrap; }
+.hero-stats{ display:flex; gap:40px; margin-top:56px; flex-wrap:wrap; }
+.hero-stats div b{ display:block; font-family:var(--f-display); font-size:28px; color:var(--gold); }
+.hero-stats div span{ font-size:12.5px; color:var(--text-faint); font-family:var(--f-mono); }
+.value-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.value-card{ background:rgba(244,232,213,0.03); border:1px solid var(--line); border-radius:var(--radius-md); padding:30px 24px; transition:.4s var(--ease); }
+.value-card:hover{ border-color:var(--gold); transform:translateY(-4px); background:rgba(199,154,91,0.05); }
+.value-card .ring-stain{ font-size:30px; color:var(--gold); margin-bottom:18px; }
+.value-card h3{ font-family:var(--f-display); font-size:18px; color:var(--white); margin-bottom:8px; }
+.value-card p{ font-size:13.5px; color:var(--text-dim); }
+.shop-tabs{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
+.tab-chip{ padding:10px 20px; border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--text-dim); font-size:13.5px; transition:.3s; }
+.tab-chip.is-active{ background:var(--gold); color:#1A120F; border-color:var(--gold); }
+.toolbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; flex-wrap:wrap; }
+.search-box{ position:relative; flex:1; min-width:220px; max-width:380px; }
+.search-box input{ width:100%; padding:12px 16px 12px 42px; border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--cream); font-size:14px; }
+.search-box svg{ position:absolute; left:16px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--text-faint); }
+.sort-select{ padding:12px 16px; border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--cream); font-size:13.5px; }
+.results-count{ font-family:var(--f-mono); font-size:12px; color:var(--text-faint); }
+.products-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:28px; }
+.product-card{ background:linear-gradient(165deg, rgba(244,232,213,0.05), rgba(244,232,213,0.015)); border:1px solid var(--line); border-radius:var(--radius-md); overflow:hidden; position:relative; transition:transform .45s var(--ease), border-color .4s, box-shadow .45s var(--ease); display:flex; flex-direction:column; }
+.product-card:hover{ transform:translateY(-6px); border-color:var(--line-strong); box-shadow:var(--shadow-md); }
+.product-media{ position:relative; aspect-ratio:1/1; overflow:hidden; background:var(--brown-1); }
+.product-media img{ width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); }
+.product-card:hover .product-media img{ transform:scale(1.08); }
+.product-badges{ position:absolute; top:12px; left:12px; display:flex; flex-direction:column; gap:6px; z-index:3; }
+.badge{ font-family:var(--f-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:5px 10px; border-radius:999px; backdrop-filter:blur(6px); }
+.badge-best{ background:rgba(199,154,91,0.92); color:#1A120F; }
+.badge-new{ background:rgba(244,232,213,0.9); color:#1A120F; }
+.badge-sale{ background:rgba(190,70,55,0.88); color:#fff; }
+.badge-out{ background:rgba(20,14,12,0.85); color:var(--text-faint); border:1px solid var(--line-strong); }
+.product-actions{ position:absolute; right:12px; top:12px; z-index:3; display:flex; flex-direction:column; gap:8px; opacity:0; transform:translateX(10px); transition:.35s var(--ease); }
+.product-card:hover .product-actions{ opacity:1; transform:translateX(0); }
+.pa-btn{ width:36px; height:36px; border-radius:50%; background:rgba(18,12,10,0.78); border:1px solid var(--line-strong); color:var(--cream); display:flex; align-items:center; justify-content:center; transition:.3s; }
+.pa-btn:hover{ background:var(--gold); color:#1A120F; border-color:var(--gold); }
+.pa-btn.is-active{ background:var(--gold); color:#1A120F; }
+.product-overlay-cta{ position:absolute; left:12px; right:12px; bottom:-50px; z-index:3; transition:bottom .4s var(--ease); }
+.product-card:hover .product-overlay-cta{ bottom:12px; }
+.product-body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.product-origin{ font-family:var(--f-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:8px; }
+.product-name{ font-family:var(--f-display); font-size:19px; color:var(--white); line-height:1.3; }
+.product-desc{ font-size:13.5px; color:var(--text-dim); line-height:1.55; }
+.product-meta-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }
+.tag{ font-family:var(--f-mono); font-size:10px; color:var(--text-dim); border:1px solid var(--line); border-radius:999px; padding:3px 9px; }
+.product-rating{ display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-faint); }
+.stars{ color:var(--gold); letter-spacing:1px; font-size:13px; }
+.product-foot{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line); }
+.price{ display:flex; align-items:baseline; gap:8px; }
+.price b{ font-family:var(--f-display); font-size:21px; color:var(--gold); }
+.price s{ font-size:13px; color:var(--text-faint); }
+.stock-note{ font-family:var(--f-mono); font-size:10px; text-transform:uppercase; }
+.stock-in{ color:#8fbf8f; } .stock-low{ color:var(--caramel); } .stock-out{ color:#c97a6c; }
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.media-frame{ position:relative; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg); }
+.media-frame img{ width:100%; height:100%; object-fit:cover; }
+.media-frame::after{ content:''; position:absolute; inset:0; border:1px solid rgba(244,232,213,0.12); border-radius:inherit; }
+.testimonial-card{ background:var(--bg-elevated); border:1px solid var(--line); border-radius:var(--radius-md); padding:30px; }
+.testimonial-card p{ font-size:15px; color:var(--text-dim); line-height:1.7; font-style:italic; font-family:var(--f-display); margin-top:14px; }
+.testimonial-name{ margin-top:18px; font-family:var(--f-mono); font-size:12px; color:var(--cream); }
+.faq-item{ border-bottom:1px solid var(--line); padding:20px 0; }
+.faq-q{ display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:var(--f-display); font-size:17px; color:var(--white); }
+.faq-q svg{ width:18px; height:18px; transition:transform .35s var(--ease); color:var(--gold); }
+.faq-item.is-open .faq-q svg{ transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
+.faq-item.is-open .faq-a{ max-height:200px; }
+.faq-a p{ padding-top:14px; color:var(--text-dim); font-size:14.5px; line-height:1.7; }
+.insta-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+.insta-grid a{ position:relative; aspect-ratio:1/1; overflow:hidden; border-radius:var(--radius-sm); }
+.insta-grid img{ width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+.insta-grid a:hover img{ transform:scale(1.1); }
+.newsletter-band{ background:linear-gradient(135deg, var(--brown-1), var(--brown-2)); border-radius:var(--radius-lg); padding:56px; display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap; border:1px solid var(--line-strong); }
+.newsletter-form{ display:flex; gap:10px; flex-wrap:wrap; }
+.newsletter-form input{ padding:14px 18px; border-radius:999px; border:1px solid var(--line-strong); background:rgba(18,12,10,0.4); color:var(--cream); min-width:240px; }
+.field{ display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+.field.full{ grid-column:1/-1; }
+.field label{ font-size:12.5px; font-family:var(--f-mono); letter-spacing:.05em; color:var(--text-dim); text-transform:uppercase; }
+.field input, .field textarea{ background:var(--bg-elevated); border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px; color:var(--cream); font-size:14.5px; transition:border-color .3s; }
+.field input:focus, .field textarea:focus{ border-color:var(--gold); }
+.field textarea{ resize:vertical; min-height:90px; }
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+footer{ background:var(--bg-soft); border-top:1px solid var(--line); padding:64px 0 24px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; }
+.footer-grid h4{ font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--cream); margin-bottom:18px; }
+.footer-grid li{ margin-bottom:10px; }
+.footer-grid a{ color:var(--text-dim); font-size:14px; transition:color .3s; cursor:pointer; }
+.footer-grid a:hover{ color:var(--gold); }
+.footer-bottom{ display:flex; justify-content:space-between; margin-top:50px; padding-top:24px; border-top:1px solid var(--line); font-size:12.5px; color:var(--text-faint); flex-wrap:wrap; gap:10px; }
+.social-row{ display:flex; gap:12px; margin-top:16px; }
+#backToTop{ position:fixed; bottom:28px; right:28px; z-index:400; width:48px; height:48px; border-radius:50%; background:var(--gold); color:#1A120F; border:none; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-gold); opacity:0; transform:translateY(14px); pointer-events:none; transition:.35s var(--ease); }
+#backToTop.is-visible{ opacity:1; transform:translateY(0); pointer-events:auto; }
+#toast-wrap{ position:fixed; bottom:28px; left:28px; z-index:1000; display:flex; flex-direction:column; gap:10px; }
+.toast{ background:var(--bg-elevated); border:1px solid var(--line-strong); color:var(--cream); padding:14px 20px; border-radius:var(--radius-sm); font-size:13.5px; box-shadow:var(--shadow-md); display:flex; align-items:center; gap:10px; animation:toastIn .4s var(--ease); }
+.toast b{ color:var(--gold); }
+@keyframes toastIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+.modal-backdrop{ position:fixed; inset:0; background:rgba(8,5,4,0.78); backdrop-filter:blur(4px); z-index:700; opacity:0; visibility:hidden; transition:.35s var(--ease); display:flex; align-items:center; justify-content:center; padding:24px; }
+.modal-backdrop.is-open{ opacity:1; visibility:visible; }
+.modal-box{ background:var(--bg-elevated); border:1px solid var(--line-strong); border-radius:var(--radius-lg); max-width:760px; width:100%; max-height:88vh; overflow:auto; position:relative; transform:translateY(16px) scale(.98); transition:.4s var(--ease); }
+.modal-backdrop.is-open .modal-box{ transform:translateY(0) scale(1); }
+.modal-close{ position:absolute; top:18px; right:18px; z-index:5; width:42px; height:42px; border-radius:50%; background:rgba(244,232,213,0.06); border:1px solid var(--line); color:var(--cream); display:flex; align-items:center; justify-content:center; }
+.quick-view-grid{ display:grid; grid-template-columns:1fr 1fr; }
+.quick-view-grid img{ width:100%; height:100%; object-fit:cover; min-height:320px; }
+.quick-view-info{ padding:32px; }
+.cart-drawer{ position:fixed; top:0; right:0; height:100%; width:min(420px,92vw); z-index:800; background:var(--bg-elevated); border-left:1px solid var(--line-strong); transform:translateX(100%); transition:transform .45s var(--ease); display:flex; flex-direction:column; }
+.cart-drawer.is-open{ transform:translateX(0); }
+.cart-drawer-head{ display:flex; justify-content:space-between; align-items:center; padding:24px; border-bottom:1px solid var(--line); }
+.cart-drawer-body{ flex:1; overflow:auto; padding:0 24px; }
+.cart-drawer-foot{ padding:24px; border-top:1px solid var(--line); }
+.cart-item{ display:grid; grid-template-columns:64px 1fr auto; gap:14px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line); }
+.cart-item img{ width:64px; height:64px; object-fit:cover; border-radius:var(--radius-sm); }
+.cart-item-info h4{ font-family:var(--f-display); font-size:15px; color:var(--white); }
+.qty-control{ display:flex; align-items:center; border:1px solid var(--line); border-radius:999px; width:fit-content; margin-top:8px; }
+.qty-control button{ width:26px; height:26px; background:none; border:none; color:var(--cream); font-size:14px; }
+.qty-control button:hover{ color:var(--gold); }
+.qty-control span{ min-width:24px; text-align:center; font-family:var(--f-mono); font-size:12px; }
+.remove-link{ font-size:11px; color:var(--text-faint); font-family:var(--f-mono); cursor:pointer; }
+.remove-link:hover{ color:#c97a6c; }
+.summary-row{ display:flex; justify-content:space-between; padding:8px 0; font-size:14px; color:var(--text-dim); }
+.empty-state{ text-align:center; padding:60px 20px; }
+.empty-state .ring-stain{ display:block; margin:0 auto 16px; width:40px; height:40px; font-size:40px; color:var(--text-faint); }
+@media (max-width:1080px){ .value-grid{ grid-template-columns:repeat(2,1fr); } .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:860px){ .nav-links{ display:none; } .nav-burger{ display:flex; } .split{ grid-template-columns:1fr; gap:32px; } .form-grid{ grid-template-columns:1fr; } .insta-grid{ grid-template-columns:repeat(3,1fr); } .quick-view-grid{ grid-template-columns:1fr; } }
+@media (max-width:560px){ .value-grid{ grid-template-columns:1fr; } .newsletter-band{ padding:32px 22px; flex-direction:column; align-items:flex-start; } }
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark"><span>B</span></div><div class="loader-word">Roasting Your Experience</div></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" data-scroll="#home"><span class="ring-stain"></span>Bean<em>Craft</em></a>
+    <div class="nav-links">
+      <a data-scroll="#home">Home</a>
+      <a data-scroll="#shop">Shop</a>
+      <a data-scroll="#story">About</a>
+      <a data-scroll="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="cartOpenBtn" title="Cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge-count" id="cartCount" style="display:none;">0</span>
+      </button>
+      <button class="nav-burger" id="burgerBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <a data-scroll="#home">Home</a>
+  <a data-scroll="#shop">Shop</a>
+  <a data-scroll="#story">About</a>
+  <a data-scroll="#contact">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="ambient" id="ambient1"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow"><span></span>Small-Batch · Single-Origin · Roasted Weekly</span>
+    <h1>Crafted For Those Who<br>Truly <em>Love</em> Coffee.</h1>
+    <p class="lead">Freshly roasted specialty coffee, brewing gear and gift boxes — delivered directly to your door.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" data-scroll="#shop">Shop Now</a>
+      <a class="btn btn-outline" data-scroll="#shop">Explore Coffee</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>15+</b><span>Single-Origin Lots</span></div>
+      <div><b>48HR</b><span>Roast-To-Door</span></div>
+      <div><b>4.8★</b><span>Average Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE PROPS ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="value-grid">
+      <div class="value-card reveal"><span class="ring-stain"></span><h3>Roasted To Order</h3><p>Every bag is roasted within 48 hours of shipping — never sitting on a shelf.</p></div>
+      <div class="value-card reveal"><span class="ring-stain"></span><h3>Direct Trade Origins</h3><p>We work directly with farms in Ethiopia, Colombia, Kenya and beyond.</p></div>
+      <div class="value-card reveal"><span class="ring-stain"></span><h3>Brew-Ready Gear</h3><p>Drippers, kettles and grinders chosen to make the bean shine at home.</p></div>
+      <div class="value-card reveal"><span class="ring-stain"></span><h3>Gifted Beautifully</h3><p>Boxed tasting sets and rituals, ready to give without extra wrapping.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span></span>Full Catalog</span>
+      <h2>Shop The Collection</h2>
+      <p>Specialty beans, brewing gear and gift boxes — freshly roasted.</p>
+    </div>
+    <div class="shop-tabs" id="shopTabs"></div>
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search beans, origin, notes…">
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="results-count" id="resultsCount"></span>
+        <select class="sort-select" id="sortSelect">
+          <option value="">Sort: Featured</option>
+          <option value="newest">Newest</option>
+          <option value="popular">Most Popular</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="shopGrid"></div>
+  </div>
+</section>
+
+<!-- ============ STORY SPLIT ============ -->
+<section class="section" id="story">
+  <div class="container">
+    <div class="split">
+      <div class="media-frame reveal">
+        <img src="https://images.unsplash.com/photo-1463797221720-6b07e6426c24?q=80&w=1200&auto=format&fit=crop" alt="Roaster pouring freshly roasted beans">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow"><span></span>Our Craft</span>
+        <h2 style="font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3.6vw,40px);color:#fff;margin:14px 0 18px;line-height:1.2;">From Origin To Cup, Nothing Is Rushed.</h2>
+        <p style="color:var(--text-dim);font-size:15.5px;line-height:1.8;margin-bottom:16px;">We cup every lot before it earns a place in the lineup, roast in small batches throughout the week, and pack to order so the coffee you receive is days — not months — off the roaster.</p>
+        <p style="color:var(--text-dim);font-size:15.5px;line-height:1.8;">It's a slower way to run a coffee company. We think it's the only way that respects the farmers behind every bag.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow"><span></span>Tasting Notes</span>
+      <h2>Loved By Coffee People</h2>
+    </div>
+    <div class="value-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="testimonial-card reveal"><span class="stars">★★★★★</span><p>"The Kenya AA tastes like nothing I've had from a roastery before — genuinely cafe-quality at home."</p><div class="testimonial-name">— Youssef A.</div></div>
+      <div class="testimonial-card reveal"><span class="stars">★★★★★</span><p>"Packaging alone feels premium. The Starter Ritual Box was the perfect gift for my dad."</p><div class="testimonial-name">— Mariam K.</div></div>
+      <div class="testimonial-card reveal"><span class="stars">★★★★★</span><p>"Roast dates printed on every bag and it actually shows in the cup. Subscribing for life."</p><div class="testimonial-name">— Hana S.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head section-head--center reveal"><span class="eyebrow"><span></span>@beancraft.coffee</span><h2>From Our Roastery</h2></div>
+    <div class="insta-grid reveal">
+      <a href="#"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400&auto=format&fit=crop" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=400&auto=format&fit=crop" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=400&auto=format&fit=crop" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1463797221720-6b07e6426c24?q=80&w=400&auto=format&fit=crop" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=400&auto=format&fit=crop" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=400&auto=format&fit=crop" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="section-head section-head--center reveal"><span class="eyebrow"><span></span>Good To Know</span><h2>Frequently Asked</h2></div>
+    <div class="reveal">
+      <div class="faq-item is-open">
+        <div class="faq-q">How fresh is the coffee when it ships? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>We roast in small batches throughout the week and ship within 48 hours of roasting.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you ship nationwide? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>Yes — every city, with delivery times shown before you confirm an order.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I customize a gift box? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>Absolutely — reach out and we'll help you build one around the recipient's taste.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="newsletter-band reveal">
+      <div>
+        <h3 style="font-family:var(--f-display);font-size:24px;color:#fff;margin-bottom:8px;">Get First Pour</h3>
+        <p style="color:var(--text-dim);font-size:14px;max-width:340px;">New roasts, restocks and the occasional discount — straight to your inbox.</p>
+      </div>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" placeholder="you@email.com" required>
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow"><span></span>We'd Love To Hear From You</span><h2>Get In Touch</h2></div>
+    <div class="split" style="align-items:flex-start;">
+      <form id="contactForm" class="reveal" style="background:rgba(244,232,213,0.05);border:1px solid var(--line);border-radius:var(--radius-md);padding:32px;backdrop-filter:blur(14px);">
+        <div class="form-grid">
+          <div class="field"><label>Full Name *</label><input type="text" required></div>
+          <div class="field"><label>Email *</label><input type="email" required></div>
+          <div class="field full"><label>Message *</label><textarea rows="4" required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Send Message</button>
+      </form>
+      <div class="reveal">
+        <div class="value-card" style="margin-bottom:20px;"><span class="ring-stain"></span><h3>Visit / Write</h3><p>Zagazig, Sharqia Governorate, Egypt</p></div>
+        <div class="value-card" style="margin-bottom:20px;"><span class="ring-stain"></span><h3>Email</h3><p>hello@beancraft.coffee</p></div>
+        <div class="value-card"><span class="ring-stain"></span><h3>Phone</h3><p>+20 100 000 0000</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" data-scroll="#home"><span class="ring-stain"></span>Bean<em>Craft</em></a>
+        <p style="color:var(--text-dim);font-size:13.5px;margin-top:14px;max-width:280px;">Specialty coffee, brewing equipment and gift boxes — roasted in small batches and shipped fresh.</p>
+        <div class="social-row">
+          <a href="#" class="nav-icon-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" class="nav-icon-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Shop</h4><ul><li><a data-scroll="#shop">All Coffee</a></li><li><a data-scroll="#shop">Brewing Equipment</a></li><li><a data-scroll="#shop">Gift Boxes</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a data-scroll="#story">About Us</a></li><li><a data-scroll="#contact">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Zagazig, Egypt</li><li>hello@beancraft.coffee</li><li>+20 100 000 0000</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BeanCraft Coffee. All rights reserved.</span>
+      <span>Crafted For Those Who Truly Love Coffee.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<!-- ============ CART DRAWER (visual only — no checkout/payment) ============ -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-head">
+    <h3 style="font-family:var(--f-display);font-size:19px;color:#fff;">Your Cart</h3>
+    <button class="modal-close" id="cartCloseBtn" style="position:static;" aria-label="Close cart"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-foot" id="cartDrawerFoot"></div>
+</div>
+<div class="modal-backdrop" id="cartBackdrop"></div>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal-backdrop" id="quickViewModal">
+  <div class="modal-box">
+    <button class="modal-close" id="qvCloseBtn" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="quickViewContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   BEANCRAFT — SHOWCASE LOGIC (visual/UI only — no payment, no admin)
+   ========================================================================= */
+const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2B1B17'/><stop offset='1' stop-color='#4A2C22'/></linearGradient></defs><rect width='600' height='600' fill='url(#g)'/><circle cx='300' cy='300' r='70' fill='none' stroke='#C79A5B' stroke-width='4'/><circle cx='300' cy='300' r='34' fill='none' stroke='#C79A5B' stroke-width='3' opacity='0.6'/></svg>`
+);
+const fmt = (n) => `${Number(n).toLocaleString('en-US')} EGP`;
+
+const PRODUCTS = [
+  { id:'p1', name:'Ethiopia Yirgacheffe', category:'Coffee Beans', origin:'Yirgacheffe, Ethiopia', roast:'Light', notes:['Bergamot','Jasmine','Lemon Zest'], weight:'250g', price:480, discount_price:null, stock:34, rating:4.8, rating_count:126, best_seller:true, new_arrival:false, description:'A bright, tea-like washed Yirgacheffe with a floral perfume and a clean citrus finish.', image:'https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=900&auto=format&fit=crop' },
+  { id:'p2', name:'Colombia Huila Reserve', category:'Coffee Beans', origin:'Huila, Colombia', roast:'Medium', notes:['Caramel','Red Apple','Walnut'], weight:'250g', price:420, discount_price:null, stock:51, rating:4.6, rating_count:88, best_seller:false, new_arrival:false, description:'A balanced, syrupy cup with caramel sweetness and a soft, nutty finish.', image:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop' },
+  { id:'p3', name:'Brazil Cerrado Gold', category:'Coffee Beans', origin:'Cerrado, Brazil', roast:'Medium-Dark', notes:['Milk Chocolate','Hazelnut','Brown Sugar'], weight:'250g', price:380, discount_price:null, stock:60, rating:4.4, rating_count:54, best_seller:false, new_arrival:false, description:'Low-acid, full-bodied and nutty — an everyday cup built for milk drinks.', image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=900&auto=format&fit=crop' },
+  { id:'p4', name:'Kenya AA Kirinyaga', category:'Coffee Beans', origin:'Kirinyaga, Kenya', roast:'Light-Medium', notes:['Blackcurrant','Citrus','Wine'], weight:'250g', price:510, discount_price:null, stock:6, rating:4.9, rating_count:41, best_seller:false, new_arrival:true, description:'Juicy and wine-like with a punchy blackcurrant acidity. A specialty showcase lot.', image:'https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=900&auto=format&fit=crop' },
+  { id:'p5', name:'Sumatra Mandheling', category:'Coffee Beans', origin:'Mandheling, Sumatra', roast:'Dark', notes:['Cedar','Dark Chocolate','Earth'], weight:'250g', price:400, discount_price:null, stock:0, rating:4.3, rating_count:37, best_seller:false, new_arrival:false, description:'Deep, earthy and heavy-bodied with low acidity — a classic dark roast.', image:'https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=900&auto=format&fit=crop' },
+  { id:'p6', name:'Guatemala Antigua', category:'Coffee Beans', origin:'Antigua, Guatemala', roast:'Medium', notes:['Cocoa','Orange','Almond'], weight:'250g', price:440, discount_price:null, stock:29, rating:4.7, rating_count:73, best_seller:true, new_arrival:false, description:'Volcanic-grown and beautifully balanced, with cocoa depth and a citrus lift.', image:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=900&auto=format&fit=crop' },
+  { id:'p7', name:'Espresso Reserve Blend', category:'Coffee Beans', origin:'Brazil & Ethiopia Blend', roast:'Dark', notes:['Toffee','Dark Cherry','Smoke'], weight:'250g', price:390, discount_price:340, stock:42, rating:4.8, rating_count:152, best_seller:true, new_arrival:false, description:'Our house espresso blend — built for crema, body and a long toffee finish.', image:'https://images.unsplash.com/photo-1442550528053-c431ecb55509?q=80&w=900&auto=format&fit=crop' },
+  { id:'p8', name:'BeanCraft Pour-Over Dripper', category:'Brewing Equipment', origin:'Hand-glazed Ceramic', roast:'—', notes:['Single Cup','Flat Bed'], weight:'320g', price:650, discount_price:null, stock:22, rating:4.6, rating_count:22, best_seller:false, new_arrival:false, description:'A hand-glazed ceramic dripper with a flat bed for even, gentle extraction.', image:'https://images.unsplash.com/photo-1495434942214-9b525bb74bb1?q=80&w=900&auto=format&fit=crop' },
+  { id:'p9', name:'Precision Gooseneck Kettle', category:'Brewing Equipment', origin:'Stainless Steel, 1L', roast:'—', notes:['Temp Control','Slow Pour'], weight:'1.1kg', price:1450, discount_price:null, stock:9, rating:4.7, rating_count:15, best_seller:false, new_arrival:true, description:'A thin-spout gooseneck kettle with built-in temperature display for precise pours.', image:'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=900&auto=format&fit=crop' },
+  { id:'p10', name:'Manual Burr Grinder — Walnut', category:'Brewing Equipment', origin:'Steel Burrs, Walnut Base', roast:'—', notes:['40 Click Settings'], weight:'780g', price:2200, discount_price:null, stock:7, rating:4.9, rating_count:33, best_seller:false, new_arrival:false, description:'A conical steel burr grinder with a walnut base and 40 stepped settings.', image:'https://images.unsplash.com/photo-1521305916504-4a1121188589?q=80&w=900&auto=format&fit=crop' },
+  { id:'p11', name:'French Press 600ml — Glass & Gold', category:'Brewing Equipment', origin:'Borosilicate Glass', roast:'—', notes:['4-Cup','Mesh Filter'], weight:'600ml', price:980, discount_price:850, stock:16, rating:4.4, rating_count:19, best_seller:false, new_arrival:false, description:'A heat-resistant glass French press with a gold-tone frame and fine mesh filter.', image:'https://images.unsplash.com/photo-1572119865084-43c285814d63?q=80&w=900&auto=format&fit=crop' },
+  { id:'p12', name:'The Origins Tasting Set', category:'Gift Boxes', origin:'4 × 100g Single Origins', roast:'Mixed', notes:['Ethiopia','Colombia','Kenya','Brazil'], weight:'400g', price:980, discount_price:null, stock:25, rating:4.9, rating_count:64, best_seller:true, new_arrival:false, description:'Four 100g single-origin bags chosen to showcase the full flavor spectrum.', image:'https://images.unsplash.com/photo-1517257104289-cb6839ac6db8?q=80&w=900&auto=format&fit=crop' },
+  { id:'p13', name:'BeanCraft Starter Ritual Box', category:'Gift Boxes', origin:'Beans + Dripper + Mug', roast:'Medium', notes:['Gift Ready','Comes Boxed'], weight:'1.2kg', price:1650, discount_price:null, stock:13, rating:4.8, rating_count:21, best_seller:false, new_arrival:true, description:'Everything a new pour-over ritual needs: beans, dripper and a ceramic mug, gift-boxed.', image:'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=900&auto=format&fit=crop' },
+  { id:'p14', name:"Espresso Lover's Crate", category:'Gift Boxes', origin:'Beans + Cups + Spoon', roast:'Dark', notes:['Gift Ready'], weight:'900g', price:1280, discount_price:null, stock:11, rating:4.5, rating_count:12, best_seller:false, new_arrival:false, description:'Espresso Reserve Blend paired with two demitasse cups and a measuring spoon.', image:'https://images.unsplash.com/photo-1572286258217-215b2c43e2a3?q=80&w=900&auto=format&fit=crop' }
+];
+
+/* ---------------- Cart (visual only — no checkout/payment) ---------------- */
+const Cart = {
+  key:'showcase_cart',
+  get(){ try{ return JSON.parse(localStorage.getItem(this.key))||[]; }catch(e){ return []; } },
+  save(items){ localStorage.setItem(this.key, JSON.stringify(items)); renderCartDrawer(); updateCartBadge(); },
+  add(id){ const items=this.get(); const ex=items.find(i=>i.id===id); if(ex) ex.qty++; else items.push({id,qty:1}); this.save(items); },
+  setQty(id,qty){ let items=this.get(); if(qty<=0) items=items.filter(i=>i.id!==id); else items=items.map(i=>i.id===id?{...i,qty}:i); this.save(items); },
+  remove(id){ this.save(this.get().filter(i=>i.id!==id)); },
+  count(){ return this.get().reduce((s,i)=>s+i.qty,0); }
+};
+const Wishlist = {
+  key:'showcase_wishlist',
+  get(){ try{ return JSON.parse(localStorage.getItem(this.key))||[]; }catch(e){ return []; } },
+  has(id){ return this.get().includes(id); },
+  toggle(id){ let l=this.get(); if(l.includes(id)) l=l.filter(x=>x!==id); else l.push(id); localStorage.setItem(this.key, JSON.stringify(l)); return l.includes(id); }
+};
+
+function updateCartBadge(){ const n=Cart.count(); const el=document.getElementById('cartCount'); el.textContent=n; el.style.display = n>0 ? 'flex' : 'none'; }
+
+function toast(msg){
+  let wrap=document.getElementById('toast-wrap');
+  if(!wrap){ wrap=document.createElement('div'); wrap.id='toast-wrap'; document.body.appendChild(wrap); }
+  const el=document.createElement('div'); el.className='toast'; el.innerHTML=msg; wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(10px)'; },2400);
+  setTimeout(()=>el.remove(),2800);
+}
+
+function starString(r){ const f=Math.round(r||0); return '★'.repeat(f)+'☆'.repeat(5-f); }
+function stockInfo(s){ if(s<=0) return {label:'Out of Stock',cls:'stock-out'}; if(s<=8) return {label:'Low Stock',cls:'stock-low'}; return {label:'In Stock',cls:'stock-in'}; }
+
+function renderProductCard(p){
+  const onSale = p.discount_price && p.discount_price < p.price;
+  const stock = stockInfo(p.stock);
+  const isOut = p.stock<=0;
+  const wished = Wishlist.has(p.id);
+  const notes = p.notes.slice(0,3).map(n=>`<span class="tag">${n}</span>`).join('');
+  return `
+  <article class="product-card reveal is-visible" data-id="${p.id}">
+    <div class="product-media">
+      <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div class="product-badges">
+        ${p.best_seller?'<span class="badge badge-best">Best Seller</span>':''}
+        ${p.new_arrival?'<span class="badge badge-new">New</span>':''}
+        ${onSale?'<span class="badge badge-sale">Sale</span>':''}
+        ${isOut?'<span class="badge badge-out">Sold Out</span>':''}
+      </div>
+      <div class="product-actions">
+        <button class="pa-btn js-wishlist ${wished?'is-active':''}" data-id="${p.id}" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="${wished?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.2C.4 8 2 4 6 4c2.2 0 3.8 1.3 6 4 2.2-2.7 3.8-4 6-4 4 0 5.6 4 4 7.8C19.5 16.4 12 21 12 21z"/></svg>
+        </button>
+        <button class="pa-btn js-quickview" data-id="${p.id}" aria-label="Quick view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="product-overlay-cta">
+        <button class="btn btn-gold btn-sm btn-block js-add-cart" data-id="${p.id}" ${isOut?'disabled':''}>${isOut?'Sold Out':'Add To Cart'}</button>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-origin"><span class="ring-stain"></span>${p.origin}</div>
+      <h3 class="product-name">${p.name}</h3>
+      <p class="product-desc">${p.description}</p>
+      <div class="product-meta-row">${notes}</div>
+      <div class="product-rating"><span class="stars">${starString(p.rating)}</span> (${p.rating_count})</div>
+      <div class="product-foot">
+        <div class="price"><b>${fmt(onSale?p.discount_price:p.price)}</b>${onSale?`<s>${fmt(p.price)}</s>`:''}</div>
+        <span class="stock-note ${stock.cls}">${stock.label}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function bindCardEvents(root){
+  root.querySelectorAll('.js-add-cart').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); Cart.add(b.dataset.id); toast('<b>Added to cart.</b> Your coffee is waiting.'); }));
+  root.querySelectorAll('.js-wishlist').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); const on=Wishlist.toggle(b.dataset.id); b.classList.toggle('is-active',on); b.querySelector('svg').setAttribute('fill', on?'currentColor':'none'); toast(on?'Saved to wishlist.':'Removed from wishlist.'); }));
+  root.querySelectorAll('.js-quickview').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); openQuickView(b.dataset.id); }));
+}
+
+/* ---------------- Shop grid / filters ---------------- */
+const TABS = ['All','Coffee Beans','Brewing Equipment','Gift Boxes','Best Sellers','On Sale'];
+let activeTab = 'All';
+
+function renderTabs(){
+  const wrap = document.getElementById('shopTabs');
+  wrap.innerHTML = TABS.map(t=>`<button class="tab-chip ${t===activeTab?'is-active':''}" data-tab="${t}">${t}</button>`).join('');
+  wrap.querySelectorAll('.tab-chip').forEach(btn=>btn.addEventListener('click', ()=>{ activeTab=btn.dataset.tab; renderTabs(); applyShopFilters(); }));
+}
+
+function applyShopFilters(){
+  let list = PRODUCTS.slice();
+  if(activeTab==='Best Sellers') list = list.filter(p=>p.best_seller);
+  else if(activeTab==='On Sale') list = list.filter(p=>p.discount_price && p.discount_price<p.price);
+  else if(activeTab!=='All') list = list.filter(p=>p.category===activeTab);
+
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q) || p.notes.join(' ').toLowerCase().includes(q));
+
+  const sort = document.getElementById('sortSelect').value;
+  if(sort==='price-asc') list.sort((a,b)=>(a.discount_price||a.price)-(b.discount_price||b.price));
+  else if(sort==='price-desc') list.sort((a,b)=>(b.discount_price||b.price)-(a.discount_price||a.price));
+  else if(sort==='popular') list.sort((a,b)=>b.rating_count-a.rating_count);
+  else if(sort==='newest') list.sort((a,b)=>(b.new_arrival?1:0)-(a.new_arrival?1:0));
+
+  const grid = document.getElementById('shopGrid');
+  document.getElementById('resultsCount').textContent = `${list.length} item${list.length===1?'':'s'} found`;
+  if(!list.length){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span class="ring-stain"></span><h3 style="font-family:var(--f-display);font-size:22px;color:#fff;">No matches</h3><p style="color:var(--text-dim);">Try a different search or filter.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(renderProductCard).join('');
+  bindCardEvents(grid);
+}
+
+/* ---------------- Quick View ---------------- */
+function openQuickView(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const onSale = p.discount_price && p.discount_price<p.price;
+  const stock = stockInfo(p.stock);
+  document.getElementById('quickViewContent').innerHTML = `
+    <div class="quick-view-grid">
+      <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div class="quick-view-info">
+        <div class="product-origin"><span class="ring-stain"></span>${p.origin}</div>
+        <h2 style="font-family:var(--f-display);font-size:26px;color:#fff;margin:10px 0;">${p.name}</h2>
+        <div class="product-rating" style="margin-bottom:10px;"><span class="stars">${starString(p.rating)}</span> (${p.rating_count} reviews)</div>
+        <p style="color:var(--text-dim);font-size:14.5px;line-height:1.7;">${p.description}</p>
+        <div class="product-meta-row" style="margin:14px 0;"><span class="tag">${p.roast}</span><span class="tag">${p.weight}</span>${p.notes.map(n=>`<span class="tag">${n}</span>`).join('')}</div>
+        <div class="price" style="margin-bottom:6px;"><b style="font-size:26px;">${fmt(onSale?p.discount_price:p.price)}</b>${onSale?`<s>${fmt(p.price)}</s>`:''}</div>
+        <span class="stock-note ${stock.cls}">${stock.label}</span>
+        <div style="display:flex;gap:12px;margin-top:20px;">
+          <button class="btn btn-gold js-qv-add" data-id="${p.id}" ${p.stock<=0?'disabled':''}>${p.stock<=0?'Sold Out':'Add To Cart'}</button>
+          <button class="pa-btn js-qv-wish ${Wishlist.has(p.id)?'is-active':''}" data-id="${p.id}" style="width:42px;height:42px;" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" fill="${Wishlist.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.2C.4 8 2 4 6 4c2.2 0 3.8 1.3 6 4 2.2-2.7 3.8-4 6-4 4 0 5.6 4 4 7.8C19.5 16.4 12 21 12 21z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('quickViewContent').querySelector('.js-qv-add')?.addEventListener('click', ()=>{ Cart.add(p.id); toast('<b>Added to cart.</b> Your coffee is waiting.'); });
+  document.getElementById('quickViewContent').querySelector('.js-qv-wish')?.addEventListener('click', e=>{ const on=Wishlist.toggle(p.id); e.currentTarget.classList.toggle('is-active',on); });
+  document.getElementById('quickViewModal').classList.add('is-open');
+}
+document.getElementById('qvCloseBtn').addEventListener('click', ()=>document.getElementById('quickViewModal').classList.remove('is-open'));
+document.getElementById('quickViewModal').addEventListener('click', e=>{ if(e.target.id==='quickViewModal') e.currentTarget.classList.remove('is-open'); });
+
+/* ---------------- Cart Drawer (visual only) ---------------- */
+function renderCartDrawer(){
+  const items = Cart.get();
+  const body = document.getElementById('cartDrawerBody');
+  const foot = document.getElementById('cartDrawerFoot');
+  if(!items.length){
+    body.innerHTML = `<div class="empty-state"><span class="ring-stain"></span><h3 style="font-family:var(--f-display);font-size:19px;color:#fff;">Cart is empty</h3><p style="color:var(--text-dim);font-size:13.5px;">Add a coffee you love.</p></div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  let subtotal = 0;
+  body.innerHTML = items.map(i=>{
+    const p = PRODUCTS.find(x=>x.id===i.id);
+    if(!p) return '';
+    const unit = p.discount_price || p.price;
+    subtotal += unit * i.qty;
+    return `
+    <div class="cart-item" data-id="${p.id}">
+      <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div class="cart-item-info">
+        <h4>${p.name}</h4>
+        <div class="qty-control">
+          <button class="js-dec" data-id="${p.id}">−</button><span>${i.qty}</span><button class="js-inc" data-id="${p.id}">+</button>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:var(--f-display);color:var(--gold);font-size:15px;">${fmt(unit*i.qty)}</div>
+        <span class="remove-link js-remove" data-id="${p.id}">Remove</span>
+      </div>
+    </div>`;
+  }).join('');
+  foot.innerHTML = `
+    <div class="summary-row"><span>Subtotal</span><b style="color:var(--gold);font-family:var(--f-display);">${fmt(subtotal)}</b></div>
+    <p style="font-size:11.5px;color:var(--text-faint);margin-top:8px;">This is a visual preview — checkout / payment isn't included here.</p>`;
+  body.querySelectorAll('.js-inc').forEach(b=>b.addEventListener('click', ()=>{ const it=Cart.get().find(x=>x.id===b.dataset.id); Cart.setQty(b.dataset.id,(it?.qty||0)+1); }));
+  body.querySelectorAll('.js-dec').forEach(b=>b.addEventListener('click', ()=>{ const it=Cart.get().find(x=>x.id===b.dataset.id); Cart.setQty(b.dataset.id,(it?.qty||0)-1); }));
+  body.querySelectorAll('.js-remove').forEach(b=>b.addEventListener('click', ()=>{ Cart.remove(b.dataset.id); toast('Removed from cart.'); }));
+}
+function openCart(){ document.getElementById('cartDrawer').classList.add('is-open'); document.getElementById('cartBackdrop').classList.add('is-open'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('is-open'); document.getElementById('cartBackdrop').classList.remove('is-open'); }
+document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+/* ---------------- Nav / scroll / chrome ---------------- */
+document.querySelectorAll('[data-scroll]').forEach(el=>el.addEventListener('click', e=>{
+  e.preventDefault();
+  document.querySelector(el.dataset.scroll)?.scrollIntoView({behavior:'smooth'});
+  document.getElementById('mobileNav').classList.remove('is-open');
+}));
+function initChrome(){
+  const nav = document.querySelector('.navbar');
+  const onScroll = ()=>{ nav.classList.toggle('is-scrolled', window.scrollY>20); document.getElementById('backToTop').classList.toggle('is-visible', window.scrollY>480); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  document.getElementById('burgerBtn').addEventListener('click', ()=>document.getElementById('mobileNav').classList.add('is-open'));
+  document.getElementById('mobileNavClose').addEventListener('click', ()=>document.getElementById('mobileNav').classList.remove('is-open'));
+  document.getElementById('backToTop').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+function initReveal(){
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } }), {threshold:0.12});
+  items.forEach(el=>io.observe(el));
+}
+function initAmbient(){
+  const container = document.getElementById('ambient1');
+  for(let i=0;i<14;i++){
+    const b=document.createElement('span'); b.className='bean';
+    b.style.left=Math.random()*100+'%';
+    b.style.animationDelay=(Math.random()*16).toFixed(2)+'s';
+    b.style.animationDuration=(12+Math.random()*10).toFixed(2)+'s';
+    b.style.transform=`scale(${(0.6+Math.random()*0.8).toFixed(2)})`;
+    container.appendChild(b);
+  }
+}
+function initFaq(){
+  document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click', ()=>{
+    const item=q.closest('.faq-item'); const was=item.classList.contains('is-open');
+    item.parentElement.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('is-open'));
+    if(!was) item.classList.add('is-open');
+  }));
+}
+document.getElementById('newsletterForm').addEventListener('submit', e=>{ e.preventDefault(); toast('<b>Subscribed!</b> Thanks for joining.'); e.target.reset(); });
+document.getElementById('contactForm').addEventListener('submit', e=>{ e.preventDefault(); toast('<b>Message sent.</b> (Visual preview only)'); e.target.reset(); });
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  initChrome(); initReveal(); initAmbient(); initFaq();
+  renderTabs(); applyShopFilters(); renderCartDrawer(); updateCartBadge();
+  document.getElementById('searchInput').addEventListener('input', applyShopFilters);
+  document.getElementById('sortSelect').addEventListener('change', applyShopFilters);
+});
+window.addEventListener('load', ()=>setTimeout(()=>document.getElementById('loader').classList.add('is-hidden'),380));
+</script>
+</body>
+</html>
